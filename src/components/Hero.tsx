@@ -59,7 +59,7 @@ const Hero = ({ lang }: { lang: Lang }) => {
             {s.headline}
           </motion.h1>
           <motion.p
-            className="mt-6 text-lg md:text-xl text-white/85 max-w-xl mx-auto leading-relaxed font-light"
+            className={`mt-6 text-lg md:text-xl text-white/85 max-w-xl mx-auto leading-relaxed font-light ${lang === "en" ? "md:max-w-none md:whitespace-nowrap" : ""}`}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
