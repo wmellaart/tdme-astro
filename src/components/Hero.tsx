@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import logo from "../assets/tdme-logo.png";
 import londonImg from "../assets/london.jpg";
+import { t, paths, type Lang } from "../i18n";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -14,19 +15,38 @@ const fadeUp = {
     },
   }),
 };
-const Hero = () => {
+const Hero = ({ lang }: { lang: Lang }) => {
+  const s = t[lang];
   return (
     <div className="h-screen overflow-hidden bg-black">
       <nav className="fixed top-0 left-0 right-0 z-50">
         <div className="max-w-5xl mx-auto px-6 h-24 flex items-center justify-between">
 <img src={logo.src as string} alt="tdme" className="h-14" />
-          <a href="mailto:wmellaart@mac.com" className="text-sm text-white/80 hover:text-white transition-colors">
-            Contact
-          </a>
+          <div className="flex items-center gap-6">
+            <a href="mailto:wmellaart@mac.com" className="text-sm text-white/80 hover:text-white transition-colors">
+              {s.contact}
+            </a>
+            <div className="flex items-center gap-1.5 text-sm" aria-label="Language">
+              {(["nl", "en"] as Lang[]).map((l, i) => (
+                <span key={l} className="flex items-center gap-1.5">
+                  {i > 0 && <span className="text-white/40">/</span>}
+                  <a
+                    href={paths[l]}
+                    hrefLang={l}
+                    lang={l}
+                    aria-current={l === lang ? "page" : undefined}
+                    className={l === lang ? "text-white font-medium" : "text-white/60 hover:text-white transition-colors"}
+                  >
+                    {l.toUpperCase()}
+                  </a>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </nav>
       <section className="relative h-screen w-full overflow-hidden">
-<img src={londonImg.src as string} alt="London skyline" className="absolute inset-0 w-full h-full object-cover" />
+<img src={londonImg.src as string} alt={s.imageAlt} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/30" />
         <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 text-center">
           <motion.h1
@@ -36,7 +56,7 @@ const Hero = () => {
             animate="visible"
             custom={0}
           >
-            Helderheid in complexiteit
+            {s.headline}
           </motion.h1>
           <motion.p
             className="mt-6 text-lg md:text-xl text-white/85 max-w-xl mx-auto leading-relaxed font-light"
@@ -45,7 +65,7 @@ const Hero = () => {
             animate="visible"
             custom={1}
           >
-            Strategisch advies & actie: marketing, management en groei
+            {s.subline}
           </motion.p>
         </div>
       </section>
